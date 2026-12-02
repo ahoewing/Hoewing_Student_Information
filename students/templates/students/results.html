@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Summary</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #234567;
+        }
+
+        a {
+            color: #234567;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Student Registration Summary</h1>
+
+        <p>Your information was submitted successfully!</p>
+
+        <p><strong>Student Name:</strong> {{ student.student_name }}</p>
+        <p><strong>Student ID:</strong> {{ student.student_id }}</p>
+        <p><strong>Major:</strong> {{ student.major }}</p>
+        <p><strong>Class Standing:</strong> {{ student.class_standing }}</p>
+        <p><strong>Programming Languages:</strong>
+            {{ student.programming_languages|join:", "|default:"None selected" }}
+        </p>
+        <p><strong>Expected Graduation:</strong> {{ student.graduation_year }}</p>
+        <p><strong>Comments:</strong> {{ student.comments }}</p>
+
+        <a href="{% url 'registration' %}">Return to Registration</a>
+    </div>
+</body>
+</html>
